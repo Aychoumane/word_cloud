@@ -1,0 +1,255 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Arial", sans-serif;
+}
+
+/* ---- PALETTE ---- */
+:root {
+    --blue: #37C7F2;
+    --blue-dark: #1E88E5;
+    --red: #FF4B4B;
+    --orange: #FFA726;
+    --yellow: #FFCC33;
+    --green: #4CAF50;
+    --white: #fff ; 
+
+    /* nouvelles variables pour le bouton violet */
+    --purple-light: #9c27b0;
+    --purple-dark: #ce4bff;
+    --purple-hover-light: #b438d1;
+    --purple-hover-dark: #e479ff;
+}
+
+
+/* ---- FOND ---- */
+body {
+    background: #E9F8FF;
+    overflow: hidden; /* empêche tout scroll */
+}
+
+/* ---- HEADER ---- */
+.header {
+    display: flex;
+    align-items: center;            /* centre verticalement */
+    justify-content: space-between; /* espace entre blocs gauche / titre / droite */
+    width: 100%;
+    padding: 10px 20px;
+    background: #E9F8FF;
+}
+
+.header-left {
+    width: 130px; /* largeur du logo pour équilibrer le titre centré */
+}
+
+.logo {
+    height: 130px;
+    width: auto;
+}
+
+
+.main-title {
+    font-size: 50px;
+    font-family: 'Fredoka One', cursive;
+    margin: 0;
+    line-height: 1.2;
+    text-align: center;
+    flex: 1;
+
+    /* Dégradé arc-en-ciel */
+    background: linear-gradient(90deg, #FF4B4B, #FFCC33, #4CAF50, #37C7F2, #9c27b0);
+
+    /* Standard property pour compatibilité */
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    /* Texte transparent pour voir le dégradé */
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+}
+
+
+/* ---- LAYOUT ---- */
+.container {
+    display: flex;
+    height: calc(100vh - 130px);
+    padding-bottom: 20px;
+    align-items: stretch;
+}
+
+.container > * {
+    height: 100%; /* ← force les deux colonnes à avoir la même hauteur */
+}
+
+
+/* ---- COLONNE GAUCHE ---- */
+.left-panel {
+    width: 28%;
+    background: #ffffff;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 14px;
+    border-right: 3px solid var(--blue);
+    border-radius: 0 15px 15px 0;
+    height: 100%; /* même hauteur que la droite */
+}
+
+.left-panel h2 {
+    color: var(--blue-dark);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.left-panel label {
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 4px;
+}
+
+/* Textarea */
+.left-panel textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 10px;
+    border: 2px solid var(--blue);
+    background: #F5FBFF;
+    font-size: 14px;
+    resize: none;
+    height: 140px;
+}
+
+/* ---- BOUTON PARCOURIR ---- */
+.browse-btn {
+    padding: 10px;
+    background: linear-gradient(90deg, var(--orange), var(--red));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.browse-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(90deg, var(--yellow), var(--red));
+}
+
+/* ---- BOUTON GÉNÉRER ---- */
+.generate-btn {
+    padding: 10px;
+    background: linear-gradient(90deg, #9c27b0, #ce4bff);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.generate-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(90deg, #b438d1, #e479ff);
+}
+ 
+
+/* ---- PARTIE DROITE ---- */
+.right-panel {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    height: 100%; /* aligné en hauteur */
+}
+
+.wordcloud-container {
+    width: 95%;
+    height: 95%;
+    border: 3px dashed var(--blue-dark);
+    border-radius: 14px;
+    background: white;
+    display: flex;
+    flex-direction: column;   /* contrôle au-dessus */
+    padding: 10px;            /* espace autour du contenu */
+    align-items: center;
+    box-sizing: border-box;   /* padding inclus dans la taille totale */
+}
+
+#wordcloudCanvas {
+    width: 100%;
+    height: calc(100% - 50px);  /* 100% du container moins espace pour la barre de contrôle + marge */
+    max-height: 100%;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+
+.canvas-controls {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between; /* espace entre les groupes et le bouton exporter */
+    margin-bottom: 10px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.control-group label {
+    font-weight: bold;
+    color: var(--blue-dark);
+}
+
+.control-group input[type="number"] {
+    width: 50px;
+    text-align: center;
+    font-size: 14px;
+    padding: 4px;
+    border-radius: 6px;
+    border: 1px solid var(--blue);
+}
+
+.control-group button {
+    padding: 4px 8px;
+    border: none;
+    border-radius: 6px;
+    background: var(--blue);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.control-group button:hover {
+    background: var(--blue-dark);
+}
+
+.export-btn {
+    padding: 6px 12px;
+    background: linear-gradient(90deg, #7b4fff, #4b00b5);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    white-space: nowrap; /* empêche le texte de passer à la ligne */
+}
+
+.export-btn:hover {
+    background: linear-gradient(90deg, #4b00b5, #7b4fff); /* inversion du dégradé au hover */
+}

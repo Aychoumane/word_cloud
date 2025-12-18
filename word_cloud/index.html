@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Nuage de Mots</title>
+    <link rel="stylesheet" href="stylesheet/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+    <header class="header">
+    <div class="header-left"></div> <!-- bloc vide pour équilibrer le flex -->
+    <h1 class="main-title">Générateur de nuage de mots</h1>
+    <img src="media/word_cloud.png" alt="Logo WordCloud" class="logo">
+    </header>
+
+    <div class="container">
+        <!-- Partie gauche  -->
+        <div class="left-panel">
+            
+
+            <label for="textInput">Entrez votre texte :</label>
+            <textarea id="textInput" placeholder="Écrivez ici..." rows="6"></textarea>
+
+            <label for="fileInput">Importer un fichier texte :</label>
+
+            <!-- bouton parcourir  -->
+            <button class="browse-btn" id="browseBtn">Parcourir</button>
+            <br>
+
+            <!-- bouton generer  -->
+            <label for="generate">Générer le nuage de mots :</label>
+
+            <!-- input caché -->
+            <input type="file" id="fileInput" accept=".txt" style="display:none;">
+
+            <button id="generateBtn" class="generate-btn">Générer</button>
+        </div>
+        <!-- Partie droite  -->
+        <div class="right-panel">
+            <div class="wordcloud-container">
+                <div class="canvas-controls">
+
+                    <div class="control-group">
+                        <label title="Définit la taille minimale des mots dans le nuage. Plus la valeur est petite, plus les mots petits seront visibles et le nuage pourra contenir plus de mots. Valeurs possibles : min 5, max 50">
+                            Taille min :
+                        </label>
+                        <button type="button" class="decrement" data-target="minSizeInput">-</button>
+                        <input type="number" id="minSizeInput" value="8" min="3" max="50">
+                        <button type="button" class="increment" data-target="minSizeInput">+</button>
+                    </div>
+
+                    <div class="control-group">
+                        <label title="Définit l’importance des mots selon leur fréquence. Plus la valeur est grande, les mots fréquents seront plus gros par rapport aux autres. Valeurs possibles : min 1, max 50">
+                            Importance :
+                        </label>
+                        <button type="button" class="decrement" data-target="weightFactorInput">-</button>
+                        <input type="number" id="weightFactorInput" value="7" min="1" max="50">
+                        <button type="button" class="increment" data-target="weightFactorInput">+</button>
+                    </div>
+
+                    <div class="control-group">
+                        <label title="Définit l’espacement des mots dans le nuage. Une valeur plus faible rapproche les mots, une valeur plus grande les espace davantage. Valeurs possibles : min 5, max 50">
+                            Espacement :
+                        </label>
+                        <button type="button" class="decrement" data-target="gridSizeInput">-</button>
+                        <input type="number" id="gridSizeInput" value="10" min="5" max="50">
+                        <button type="button" class="increment" data-target="gridSizeInput">+</button>
+                    </div>
+
+
+                     <!-- Bouton exporter PNG -->
+                    <button id="exportBtn" class="export-btn">Exporter PNG</button>
+
+                </div>
+
+                <canvas id="wordcloudCanvas"></canvas>
+            </div>
+        </div>
+        
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/wordcloud@1.1.2/src/wordcloud2.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
